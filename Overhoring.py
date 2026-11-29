@@ -84,7 +84,11 @@ def opvragenfunc(opvragen):
     print(f'\n\033[38;2;0;0;255mHoeveelheid woorden die opgevraagd gaan worden: {len(opvragen)}')
 
     for woord in woorden:
-        a = input(f"\n{woorden.index(woord)+1}. Wat is \033[1;38;2;0;0;255m{woord}\033[0m\033[38;2;0;0;255m in het {taleno[l2ob]}? \033[0m").lower().strip()
+        if taleno[l2ob] in ['de naam', 'het begrip']:
+            a = input(f'\n{woorden.index(woord)+1}. Wat is {taleno[l2ob]} van "\033[1;38;2;0;0;255m{woord}\033[0m\033[38;2;0;0;255m"? \033[0m').lower().strip()
+        else:
+            a = input(f"\n{woorden.index(woord)+1}. Wat is \033[1;38;2;0;0;255m{woord}\033[0m\033[38;2;0;0;255m in het {taleno[l2ob]}? \033[0m").lower().strip()
+        
         if a.translate(str.maketrans('', '', '.!?,"/')) == opvragen[woord].lower().strip().translate(str.maketrans('', '', '.!?,"/')):
             print("\033[38;2;0;0;255mJuist!")
             juisten += 1
@@ -116,7 +120,7 @@ def opvragenfunc(opvragen):
 
     review(foutenlijst, fouten, juisten, tijd, opvragen)
 
-talen = {'du': 'Duits', 'en': 'Engels', 'fa': 'Frans', 'la': 'Nederlands', 'gr': 'Nederlands'}
+talen = {'du': 'Duits', 'en': 'Engels', 'fa': 'Frans', 'la': 'Nederlands', 'gr': 'Nederlands', 'gs': '', 'ak': '', 'bi': ''}
 
 print('\033[38;2;0;0;255mWelkom bij de overhoring!\n')
 
@@ -145,7 +149,23 @@ while True:
 
 l2ob = difflangs[0]
 
-if l2ob in ["la", 'gr']:
+if l2ob in ['gs', 'ak', 'bi']:
+    while True:
+        naarovanuit = input(f"\n\033[38;2;0;0;255mWil je de definitie van de begrippen geven of de naam van het begrip geven? (Typ D(eninitie) of N(aam)) \033[0m").lower().strip()
+        if naarovanuit not in ["n", "d"]:
+            print('\033[38;2;0;0;255mKies uit d of n')
+        else:
+            break
+        
+    if naarovanuit == "d":
+        taleno = {'gs': 'het begrip', 'ak': 'het begrip', 'bi': 'het begrip'}
+
+    elif naarovanuit == "n":
+        taleno = {'gs': 'de naam', 'ak': 'de naam', 'bi': 'de naam'}
+        opvragen1 = opvragen
+        opvragen = {v: k for k, v in opvragen1.items()}
+
+elif l2ob in ["la", 'gr']:
     taleno = {'la': 'Nederlands', 'gr': 'Nederlands'}
     
 else:
