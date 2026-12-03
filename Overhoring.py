@@ -4,7 +4,10 @@ import time
 from pathlib import Path
 
 folder = Path.cwd() / "Dicts"
+foldermistakes = Path.cwd() / "Dicts" / 'mistakes'
 files = sorted([f.name for f in folder.glob("*.txt")], key=str.lower)
+
+overhoringfiles = []
 
 def minuten(tijd):
     if (tijd >= 60.0):
@@ -18,6 +21,85 @@ def minuten(tijd):
         return f"{m}:0{round(s)}"
     else:
         return f"{m}:{round(s)}"
+
+def askword(woord, foutenlijst, fouten, juisten, overhorenfoutenlist, overhorenfouten):
+    if taleno[l2ob] in ['de naam', 'het begrip']:
+        a = input(f'\n{overhorenfoutenlist.index(woord)+1}. Wat is {taleno[l2ob]} van "\033[1;38;2;0;0;255m{woord}\033[0m\033[38;2;0;0;255m"? \033[0m').lower().strip()
+    else:
+        a = input(f"\n{overhorenfoutenlist.index(woord)+1}. Wat is \033[1;38;2;0;0;255m{woord}\033[0m\033[38;2;0;0;255m in het {taleno[l2ob]}? \033[0m").lower().strip()
+                               
+    if a.translate(str.maketrans('', '', '.!?,"/')) == overhorenfouten[woord].lower().strip().translate(str.maketrans('', '', '.!?,"/')):
+        print("\033[38;2;0;0;255mJuist!")
+        juisten += 1
+                                     
+    else:
+        print(f'\033[38;2;0;0;255mFout. Het was \033[1;38;2;0;0;255m{overhorenfouten[woord]}\033[0m\033[38;2;0;0;255m.')
+        if a in ['', '?']:
+            fouten += 1
+            foutenlijst.append(woord)
+        else:
+            print()
+            while True:
+                greken = input('Wil je het toch goedrekenen? (Doe dit alleen bij typfout/meerdere goede antwoorden.) Y[es]/ N[o] \033[0m').lower().strip()
+                if greken == 'n':
+                    fouten += 1
+                    foutenlijst.append(woord)
+                    print('\033[38;2;0;0;255mHet is fout gerekend.\n')
+                    break
+                                                       
+                elif greken == 'y':
+                    print('\033[38;2;0;0;255mHet is juist gerekend.\n')
+                    juisten += 1
+                    break
+                                                
+                else:
+                    print('\033[38;2;0;0;255mVoer Y of N in.')
+    return foutenlijst, fouten, juisten
+
+def mistakesHeroverhoren(overhoringfiles):
+    overhorenfouten = {}
+
+    while True:
+        opnieuw = input('\n\033[38;2;0;0;255mWil je je fouten die je de vorige keer had gemaakt toen je deze lijst(en) oefende opnieuw doen? [y/n]\033[0m ').lower().strip()
+        if opnieuw == 'y':
+            for file in overhoringfiles:
+                filemistakes = foldermistakes / file.name
+                if filemistakes.exists():
+                    with open(str(filemistakes), 'r', encoding='utf-8') as bestand3:
+                        inhoud = bestand3.read()
+                        dictfouten = ast.literal_eval(inhoud)
+
+                        if naarovanuit == 'n':
+                            dictfouten = {v: k for k, v in dictfouten.items()}
+
+                        overhorenfouten = overhorenfouten | dictfouten
+            overhorenfoutenlist = list(overhorenfouten.keys())
+            random.shuffle(overhorenfoutenlist)
+            fouten = 0
+            juisten = 0
+            foutenlijst = []
+
+            print(f'\n\033[38;2;0;0;255mHoeveelheid woorden die opgevraagd gaan worden: {len(overhorenfouten)}')
+                        
+            for woord in overhorenfoutenlist:
+                foutenlijst, fouten, juisten = askword(woord, foutenlijst, fouten, juisten, overhorenfoutenlist, overhorenfouten)
+
+            print('''Dit zijn de resultaten van de overhoring van je fouten:''')
+            print(juisten, fouten, foutenlijst)
+            review(foutenlijst, fouten, juisten, '0:00', overhorenfouten)
+            
+            break
+        elif opnieuw == 'n':
+            break
+        else:
+            print('\033[38;2;0;0;255mVul Y of N in.')
+
+def mistakesIntoTxt(foutenlijst, bestandsnaam):
+    if len(foutenlijst) >= 0:
+        foutenlijststring = str(foutenlijst)
+        filemetfolder = foldermistakes / bestandsnaam
+        with open(filemetfolder, "w", encoding = 'utf-8') as bestand:
+            bestand.write(foutenlijststring)
 
 def bestandsnaam(hvlf):
     while True:
@@ -54,14 +136,24 @@ Hoeveelheid tijd: {tijd}
 Cijfer: {round(juisten/(juisten+fouten)*10, 1)}""")
     if not foutenlijst:
         print('\nJe had alles goed!')
+
+        for file in overhoringfiles:
+            file1 = foldermistakes / file.name
+            print(f'\n\033[38;2;0;0;255mHet bestand {file.name} met je fouten wordt verwijderd.\033[0m')
+            if file1.exists():
+                file1.unlink()
+
     else:
         foutenlijst.sort(key=str.lower)
         print("Je had fout:")
         for woordfout in foutenlijst:
             print(f"    {woordfout}: {opvragen[woordfout]}")
+
         print()
+
         while True:
             opnieuw = input('Wil je je fouten opnieuw doen? [y/n]\033[0m ').lower().strip()
+
             if opnieuw == 'y':
                 opvragen1 = {}
                 for fout in foutenlijst:
@@ -72,6 +164,20 @@ Cijfer: {round(juisten/(juisten+fouten)*10, 1)}""")
                 break
             else:
                 print('\033[38;2;0;0;255mVul Y of N in.')
+        
+        for file in overhoringfiles:
+            if naarovanuit in ['v']:
+                foutenlijst1 = foutenlijst
+            else:
+                foutenlijst1 = [opvragen[key] for key in foutenlijst if key in opvragen]
+            with open(file, 'r', encoding='utf-8') as bestand3:
+                inhoud = bestand3.read()
+                inhoudsdict = ast.literal_eval(inhoud)
+                new_dict = {key: inhoudsdict[key]
+                            for key in foutenlijst1
+                            if key in inhoudsdict}
+            mistakesIntoTxt(new_dict, file.name)
+            
 
 def opvragenfunc(opvragen):
     start = time.time()
@@ -84,37 +190,7 @@ def opvragenfunc(opvragen):
     print(f'\n\033[38;2;0;0;255mHoeveelheid woorden die opgevraagd gaan worden: {len(opvragen)}')
 
     for woord in woorden:
-        if taleno[l2ob] in ['de naam', 'het begrip']:
-            a = input(f'\n{woorden.index(woord)+1}. Wat is {taleno[l2ob]} van "\033[1;38;2;0;0;255m{woord}\033[0m\033[38;2;0;0;255m"? \033[0m').lower().strip()
-        else:
-            a = input(f"\n{woorden.index(woord)+1}. Wat is \033[1;38;2;0;0;255m{woord}\033[0m\033[38;2;0;0;255m in het {taleno[l2ob]}? \033[0m").lower().strip()
-        
-        if a.translate(str.maketrans('', '', '.!?,"/')) == opvragen[woord].lower().strip().translate(str.maketrans('', '', '.!?,"/')):
-            print("\033[38;2;0;0;255mJuist!")
-            juisten += 1
-            
-        else:
-            print(f'\033[38;2;0;0;255mFout. Het was \033[1;38;2;0;0;255m{opvragen[woord]}\033[0m\033[38;2;0;0;255m.')
-            if a in ['', '?']:
-                fouten += 1
-                foutenlijst.append(woord)
-            else:
-                print()
-                while True:
-                    greken = input('Wil je het toch goedrekenen? (Doe dit alleen bij typfout/meerdere goede antwoorden.) Y[es]/ N[o] \033[0m').lower().strip()
-                    if greken == 'n':
-                        fouten += 1
-                        foutenlijst.append(woord)
-                        print('\033[38;2;0;0;255mHet is fout gerekend.\n')
-                        break
-                            
-                    elif greken == 'y':
-                        print('\033[38;2;0;0;255mHet is juist gerekend.\n')
-                        juisten += 1
-                        break
-                     
-                    else:
-                        print('\033[38;2;0;0;255mVoer Y of N in.')
+        foutenlijst, fouten, juisten = askword(woord, foutenlijst, fouten, juisten, woorden, opvragen)
     end = time.time()
     tijd = minuten(round(end - start, 0))
 
@@ -132,10 +208,14 @@ while True:
         print('\033[38;2;0;0;255mVoer een getal in.')
 
 while True:
+    overhoringfiles = []
     opvragen = {}
     difflangs = []
     for w in range(hoeveelhtxts):
         bestand2, lang = bestandsnaam(w)
+
+        overhoringfiles.append(bestand2)
+
         difflangs.append(lang)
         with open(bestand2, 'r', encoding='utf-8') as bestand3:
             inhoud = bestand3.read()
@@ -159,6 +239,7 @@ if l2ob in ['gs', 'ak', 'bi']:
         
     if naarovanuit == "d":
         taleno = {'gs': 'het begrip', 'ak': 'het begrip', 'bi': 'het begrip'}
+        naarovanuit = 'v'
 
     elif naarovanuit == "n":
         taleno = {'gs': 'de naam', 'ak': 'de naam', 'bi': 'de naam'}
@@ -167,6 +248,7 @@ if l2ob in ['gs', 'ak', 'bi']:
 
 elif l2ob in ["la", 'gr']:
     taleno = {'la': 'Nederlands', 'gr': 'Nederlands'}
+    naarovanuit = 'v'
     
 else:
     while True:
@@ -187,6 +269,14 @@ else:
 if len(opvragen) == 0:
     print('\033[38;2;0;0;255mEr zijn geen woorden om op te vragen. Het programma wordt afgesloten.\033[0m')
 else:
+    mistakesherover = False
+    for file in overhoringfiles:
+        filemistakes = foldermistakes / file.name
+        if filemistakes.exists():
+            mistakesherover = True
+    if mistakesherover:
+        mistakesHeroverhoren(overhoringfiles)
+    print('\n\033[38;2;0;0;255mDe overhoring gaat beginnen!\033[0m')
     opvragenfunc(opvragen)
 
 print('\n\033[38;2;0;0;255mOverhoring voltooid!\033[0m')
