@@ -1,8 +1,16 @@
-# Learn<img src="overhoring-example.gif" align="right" width="500px">
+# Learn
 
 **Learn** is a collection of Python scripts I created to help me study and practise different subjects. Its main purpose is to make learning vocabulary and concepts easier through interactive quizzes.
 
 The repository currently supports French, English, German, Latin and Ancient Greek vocabulary, as well as concepts from history, geography and biology. It also includes separate tools for practising English irregular verbs and typing Greek characters.
+
+<hr>
+
+**Example of using Overhoring.py:**
+
+<img src="overhoring-example.gif"><br>
+
+<hr>
 
 ## Project structure
 
