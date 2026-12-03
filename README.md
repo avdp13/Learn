@@ -1,4 +1,4 @@
-# Learn
+# Learn<img src="overhoring-example.gif" align="right" width="500px">
 
 **Learn** is a collection of Python scripts I created to help me study and practise different subjects. Its main purpose is to make learning vocabulary and concepts easier through interactive quizzes.
 
