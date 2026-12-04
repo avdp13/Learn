@@ -10,17 +10,9 @@ files = sorted([f.name for f in folder.glob("*.txt")], key=str.lower)
 overhoringfiles = []
 
 def minuten(tijd):
-    if (tijd >= 60.0):
-        m = int(round(tijd)) // 60
-        s = round(tijd) % 60
-    else:
-        m = 0
-        s = tijd
-
-    if len(str(round(s))) == 1:
-        return f"{m}:0{round(s)}"
-    else:
-        return f"{m}:{round(s)}"
+    totaal = round(tijd)
+    m, s = divmod(totaal, 60)
+    return f"{m}:{s:02d}"
 
 def askword(woord, foutenlijst, fouten, juisten, overhorenfoutenlist, overhorenfouten):
     if taleno[l2ob] in ['de naam', 'het begrip']:
@@ -95,7 +87,7 @@ def mistakesHeroverhoren(overhoringfiles):
             print('\033[38;2;0;0;255mVul Y of N in.')
 
 def mistakesIntoTxt(foutenlijst, bestandsnaam):
-    if len(foutenlijst) >= 0:
+    if foutenlijst:
         foutenlijststring = str(foutenlijst)
         filemetfolder = foldermistakes / bestandsnaam
         with open(filemetfolder, "w", encoding = 'utf-8') as bestand:
@@ -129,11 +121,13 @@ def bestandsnaam(hvlf):
 
 def review(foutenlijst, fouten, juisten, tijd, opvragen):
     print()
+    totaal = juisten + fouten
+    cijfer = round(juisten / totaal * 10, 1) if totaal else 0
     print(f"""Hoeveelheid fouten: {fouten}
 Hoeveelheid juist: {juisten}
 Hoeveelheid vragen: {len(opvragen)}
 Hoeveelheid tijd: {tijd}
-Cijfer: {round(juisten/(juisten+fouten)*10, 1)}""")
+Cijfer: {cijfer}""")
     if not foutenlijst:
         print('\nJe had alles goed!')
 

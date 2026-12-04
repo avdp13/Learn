@@ -7,17 +7,9 @@ def talk(tekst):
     subprocess.run(["espeak-ng", "-v", "nl", "-s", "140", tekst])
 
 def minuten(tijd):
-    if (tijd >= 60.0):
-        m = round(tijd) // 60
-        s = round(tijd) % 60
-    else:
-        m = 0
-        s = tijd
-
-    if len(str(round(s))) == 1:
-        return f"{m}:0{round(s)}"
-    else:
-        return f"{m}:{round(s)}"
+    totaal = round(tijd)
+    m, s = divmod(totaal, 60)
+    return f"{m}:{s:02d}"
 
 def bestandsnaam(hvlf):
     while True:
