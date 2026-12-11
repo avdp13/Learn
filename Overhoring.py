@@ -43,7 +43,7 @@ def askword(woord, foutenlijst, fouten, juisten, overhorenfoutenlist, overhorenf
                     print('\033[38;2;0;0;255mHet is juist gerekend.\n')
                     juisten += 1
                     break
-                                                
+
                 else:
                     print('\033[38;2;0;0;255mVoer Y of N in.')
     return foutenlijst, fouten, juisten
@@ -77,7 +77,6 @@ def mistakesHeroverhoren(overhoringfiles):
                 foutenlijst, fouten, juisten = askword(woord, foutenlijst, fouten, juisten, overhorenfoutenlist, overhorenfouten)
 
             print('''Dit zijn de resultaten van de overhoring van je fouten:''')
-            print(juisten, fouten, foutenlijst)
             review(foutenlijst, fouten, juisten, '0:00', overhorenfouten)
             
             break
