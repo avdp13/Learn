@@ -22,9 +22,19 @@ Learn/
 │
 ├── Bijvoegen.py
 ├── Overhoring.py
+├── Overhoring_praten.py
 ├── OudGrieks_typen.py
 └── Irregular_verbs_En.py
 ```
+
+## Future plans
+
+<details>
+<summary>Click here to expand feature list</summary>
+
+
+- [ ] Create a script to generate PDF flashcards from vocabulary dictionaries.
+</details>
 
 ## Scripts
 
@@ -60,6 +70,10 @@ The script determines which language or subject a dictionary belongs to by check
 
 It also keeps track of mistakes made during a session, allowing them to be practised again later.
 
+### Overhoring_praten.py
+
+This script works similarly to Overhoring.py, but uses espeak-ng to read aloud everything it displays in the terminal.
+
 ### OudGrieks_typen.py
 
 This script makes it easier to type Ancient Greek characters using a regular keyboard.
@@ -80,7 +94,7 @@ I kept this separate from `Overhoring.py` because irregular verbs require a diff
 
 The `Dicts` folder contains the dictionaries used by `Overhoring.py`.
 
-Each `.txt` file stores a Python dictionary containing vocabulary or concepts.
+Each `.txt` file contains a text representation of a Python dictionary that stores vocabulary or concepts.
 
 For example:
 
@@ -99,11 +113,9 @@ These are saved as `.txt` files containing Python lists. `Overhoring.py` can use
 
 ## Requirements
 
-The scripts use Python 3.
+The scripts require Python 3.
 
-Some scripts may require additional Python libraries. For example, `OudGrieks_typen.py` uses:
+Some scripts require additional dependencies:
 
-```bash
-pip install keyboard
-```
-
+- `OudGrieks_typen.py`: Python `keyboard` library (`pip install keyboard`).
+- `Overhoring_praten.py`: `espeak-ng`, which must be installed separately on your system.
