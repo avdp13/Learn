@@ -304,9 +304,22 @@ else:
             mistakesherover = True
     if mistakesherover:
         mistakesHeroverhoren(overhoringfiles)
-    talk(f'Wil je de overhoring doen? Typ Y voor ja of N voor nee.')
-    print('\n\033[38;2;0;0;255mDe overhoring gaat beginnen!\033[0m')
-    opvragenfunc(opvragen)
+    
+        while True:
+            talk(f'Wil je ook nog een keer alle woorden uit deze lijst(en) opvragen? Typ Y voor ja of N voor nee.')
+            overh = input('Wil je ook nog een keer alle woorden uit deze lijst(en) opvragen? (Y/N) ').lower().strip()
+            if overh == 'y':
+                talk(f'De overhoring gaat beginnen!')
+                print('\n\033[38;2;0;0;255mDe overhoring gaat beginnen!\033[0m')
+                opvragenfunc(opvragen)
+                break
+            elif overh == 'n':
+                break
+            else:
+                talk(f'Voer Y of N in.')
+                print('Voer Y of N in.')
+    else:
+        opvragenfunc(opvragen)
 
 talk(f'Overhoring voltooid!')
 print('\n\033[38;2;0;0;255mOverhoring voltooid!\033[0m')
