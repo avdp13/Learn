@@ -271,7 +271,7 @@ else:
         mistakesHeroverhoren(overhoringfiles)
     
         while True:
-            overh = input('Wil je ook nog een keer alle woorden uit deze lijst(en) opvragen? (Y/N) ').lower().strip()
+            overh = input('\n\033[38;2;0;0;255mWil je ook nog een keer alle woorden uit deze lijst(en) opvragen? (Y/N) \033[0m').lower().strip()
             if overh == 'y':
                 print('\n\033[38;2;0;0;255mDe overhoring gaat beginnen!\033[0m')
                 opvragenfunc(opvragen)
@@ -279,7 +279,7 @@ else:
             elif overh == 'n':
                 break
             else:
-                print('Voer Y of N in.')
+                print('\033[38;0;0;255mVoer Y of N in.')
     else:
         opvragenfunc(opvragen)
 

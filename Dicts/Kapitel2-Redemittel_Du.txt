@@ -1,0 +1,18 @@
+{
+    "Wie heißt dein Klassenlehrer / deine Klassenlehrerin?": "Hoe heet je mentor / je mentrix?",
+    "Was ist dein Lieblingsfach?": "Wat is je favoriete vak?",
+    "Was sind deine Lieblingsfächer?": "Wat zijn jouw favoriete vakken?",
+    "Wann hast du Biologie?": "Wanneer heb je biologie?",
+    "Wie findest du Sport?": "Hoe vind je gym?",
+    "Welche Fächer hast du am Mittwoch?": "Welke vakken heb je op woensdag?",
+    "In welche Klasse gehst du?": "In welke klas zit jij?",
+    "Wie heißt deine Schule?": "Hoe heet jouw school?",
+    "Auf welche Schule gehst du?": "Naar welke school ga je?",
+    "Was ist in deinem Rucksack?": "Wat zit er in je rugzak?",
+    "Wie findest du deine Lehrer?": "Hoe vind je jouw leraren?",
+    "Gehst du gern in die Schule?": "Ga je graag naar school?",
+    "Wer ist dein Lieblingslehrer / deine Lieblingslehrerin?": "Wie is jouw favoriete leraar/lerares?",
+    "Bist du gut in der Schule?": "Ben je goed op school?",
+    "Wie ist dein Stundenplan?": "Hoe is jouw rooster?",
+    "Welche Stunden hast du am Dienstag?": "Welke uren heb je op dinsdag?"
+}

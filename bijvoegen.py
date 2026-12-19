@@ -31,7 +31,7 @@ def studygo():
     woorden = {}
     woorden1 = []
     
-    print('''
+    print('''\033[38;2;0;0;255m
 Om een lijst te importeren uit Studygo, moet je de volgende stappen volgen:
 1. Open de lijst in Studygo die je wilt importeren.
 2. Klik rechtsboven op de drie puntjes (\'meer opties\').
@@ -55,7 +55,7 @@ Zorg er wel voor dat de woorden in de andere taal (of de begrippen) voor het woo
     return woorden
 
 while True:
-    stuozelf = input('Wil je de woorden importeren uit Studygo of zelf invoeren? (S[tudygo] of Z[elf]) ').lower().strip()
+    stuozelf = input('\033[38;2;0;0;255mWil je de woorden importeren uit Studygo of zelf invoeren? (S[tudygo] or Z[elf]) \033[0m').lower().strip()
     if stuozelf == 's':
         woorden = studygo()
         break
@@ -64,9 +64,6 @@ while True:
         break
     else:
         print('Voer S of Z in.')
-    
-
-print(f'\033[38;2;0;0;255mDeze woorden worden toegevoegd aan het bestand: {woorden}')
 
 with open(naamfile, "w", encoding = 'utf-8') as bestand:
     bestand.write(str(woorden))
