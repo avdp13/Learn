@@ -1,0 +1,11 @@
+{
+    "ὁ βωμός": "altaar",
+    "οὐδέν": "1. niets 2. helemaal niet",
+    "ἤδη": "al, reeds",
+    "ἄθλιος": "ongelukkig",
+    "οὐκέτι": "niet meer",
+    "ἀντί + gen.": "in plaats van",
+    "ἀρέσκω + dat.": "bevallen aan, in de smaak vallen bij",
+    "εὔνους (+ dat.) (2)": "goedgezind (aan)",
+    "τό Ἴλιον": "Troje"
+}
