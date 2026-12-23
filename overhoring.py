@@ -15,17 +15,17 @@ def minuten(tijd):
     return f"{m}:{s:02d}"
 
 def askword(woord, foutenlijst, fouten, juisten, overhorenfoutenlist, overhorenfouten):
-    if taleno[l2ob] in ['de naam', 'het begrip']:
+    if taleno[l2ob] in [f'de naam', f'het begrip']:
         a = input(f'\n{overhorenfoutenlist.index(woord)+1}. Wat is {taleno[l2ob]} van "\033[1;38;2;0;0;255m{woord}\033[0m\033[38;2;0;0;255m"? \033[0m').lower().strip()
     else:
         a = input(f"\n{overhorenfoutenlist.index(woord)+1}. Wat is \033[1;38;2;0;0;255m{woord}\033[0m\033[38;2;0;0;255m in het {taleno[l2ob]}? \033[0m").lower().strip()
                                
     if a.translate(str.maketrans('', '', '.!?,"/')) == overhorenfouten[woord].lower().strip().translate(str.maketrans('', '', '.!?,"/')):
-        print("\033[38;2;0;0;255mJuist!")
+        print("\033[38;2;0;255;0mJuist!\033[0m\033[38;2;0;0;255m")
         juisten += 1
                                      
     else:
-        print(f'\033[38;2;0;0;255mFout. Het was \033[1;38;2;0;0;255m{overhorenfouten[woord]}\033[0m\033[38;2;0;0;255m.')
+        print(f'\033[38;2;0;255;0mFout\033[0m\033[38;2;0;0;255m. Het was \033[1;38;2;0;0;255m{overhorenfouten[woord]}\033[0m\033[38;2;0;0;255m.')
         if a in ['', '?']:
             fouten += 1
             foutenlijst.append(woord)
