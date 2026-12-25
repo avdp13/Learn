@@ -25,22 +25,22 @@ def askword(woord, foutenlijst, fouten, juisten, overhorenfoutenlist, overhorenf
         juisten += 1
                                      
     else:
-        print(f'\033[38;2;0;255;0mFout\033[0m\033[38;2;0;0;255m. Het was \033[1;38;2;0;0;255m{overhorenfouten[woord]}\033[0m\033[38;2;0;0;255m.')
         if a in ['', '?']:
+            print(f'\033[38;2;255;0;0mFout\033[0m\033[38;2;0;0;255m. Het was \033[1;38;2;0;0;255m{overhorenfouten[woord]}\033[0m\033[38;2;0;0;255m.\n')
             fouten += 1
             foutenlijst.append(woord)
         else:
-            print()
+            print(f'\033[38;2;0;0;255mFout. Het was \033[1;38;2;0;0;255m{overhorenfouten[woord]}\033[0m\033[38;2;0;0;255m.')
             while True:
                 greken = input('Wil je het toch goedrekenen? (Doe dit alleen bij typfout/meerdere goede antwoorden.) Y[es]/ N[o] \033[0m').lower().strip()
                 if greken == 'n':
                     fouten += 1
                     foutenlijst.append(woord)
-                    print('\033[38;2;0;0;255mHet is fout gerekend.\n')
+                    print('\033[38;2;0;0;255mHet is \033[38;2;255;0;0mfout\033[0m\033[38;2;0;0;255m gerekend.\n')
                     break
                                                        
                 elif greken == 'y':
-                    print('\033[38;2;0;0;255mHet is juist gerekend.\n')
+                    print('\033[38;2;0;0;255mHet is \033[38;2;0;255;0mjuist\033[0m\033[38;2;0;0;255m gerekend.\n')
                     juisten += 1
                     break
 
