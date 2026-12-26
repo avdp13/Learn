@@ -26,11 +26,11 @@ def askword(woord, foutenlijst, fouten, juisten, overhorenfoutenlist, overhorenf
                                      
     else:
         if a in ['', '?']:
-            print(f'\033[38;2;255;0;0mFout\033[0m\033[38;2;0;0;255m. Het was \033[1;38;2;0;0;255m{overhorenfouten[woord]}\033[0m\033[38;2;0;0;255m.\n')
+            print(f'\033[38;2;255;0;0mFout\033[0m\033[38;2;0;0;255m. Het was \033[1;38;2;0;0;255m{overhorenfouten[woord]}\033[0m\033[38;2;0;0;255m.')
             fouten += 1
             foutenlijst.append(woord)
         else:
-            print(f'\033[38;2;0;0;255mFout. Het was \033[1;38;2;0;0;255m{overhorenfouten[woord]}\033[0m\033[38;2;0;0;255m.')
+            print(f'\033[38;2;0;0;255mFout. Het was \033[1;38;2;0;0;255m{overhorenfouten[woord]}\033[0m\033[38;2;0;0;255m.\n')
             while True:
                 greken = input('Wil je het toch goedrekenen? (Doe dit alleen bij typfout/meerdere goede antwoorden.) Y[es]/ N[o] \033[0m').lower().strip()
                 if greken == 'n':
@@ -189,7 +189,7 @@ def opvragenfunc(opvragen):
 
     review(foutenlijst, fouten, juisten, tijd, opvragen)
 
-talen = {'du': 'Duits', 'en': 'Engels', 'fa': 'Frans', 'la': 'Nederlands', 'gr': 'Nederlands', 'gs': '', 'ak': '', 'bi': ''}
+talen = {'du': 'Duits', 'en': 'Engels', 'fa': 'Frans', 'la': 'Nederlands', 'gr': 'Nederlands', 'gs': '', 'ak': '', 'bi': '', 'es': 'Esperanto'}
 
 print('\033[38;2;0;0;255mWelkom bij de overhoring!\n')
 
@@ -252,12 +252,12 @@ else:
             break
     
     if naarovanuit == "n":
-        taleno = {'du': 'Duits', 'en': 'Engels', 'fa': 'Frans'}
+        taleno = {'du': 'Duits', 'en': 'Engels', 'fa': 'Frans', 'es': 'Esperanto'}
         opvragen1 = opvragen
         opvragen = {v: k for k, v in opvragen1.items()}
 
     elif naarovanuit == "v":
-        taleno = {'du': 'Nederlands', 'en': 'Nederlands', 'fa': 'Nederlands'}
+        taleno = {'du': 'Nederlands', 'en': 'Nederlands', 'fa': 'Nederlands', 'es': 'Nederlands'}
 
 if len(opvragen) == 0:
     print('\033[38;2;0;0;255mEr zijn geen woorden om op te vragen. Het programma wordt afgesloten.\033[0m')
