@@ -1,0 +1,22 @@
+{
+    "erste": "eerste",
+    "zweite": "tweede",
+    "dritte": "derde",
+    "vierte": "vierde",
+    "fünfte": "vijfde",
+    "sechste": "zesde",
+    "siebte": "zevende",
+    "achte": "achtste",
+    "neunte": "negende",
+    "zehnte": "tiende",
+    "elfte": "elfde",
+    "zwölfte": "twaalfde",
+    "dreizehnte": "dertiende",
+    "vierzehnte": "veertiende",
+    "fünfzehnte": "vijftiende",
+    "sechzehnte": "zestiende",
+    "siebzehnte": "zeventiende",
+    "achtzehnte": "achttiende",
+    "neunzehnte": "negentiende",
+    "zwanzigste": "twintigste"
+}
