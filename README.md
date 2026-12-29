@@ -1,16 +1,20 @@
 # Learn
 
-**Learn** is a collection of Python scripts I created to help me study and practise different subjects. Its main purpose is to make learning vocabulary and concepts easier through interactive quizzes.
+**Learn** is a collection of Python scripts I created to help me study and practise different school subjects. Its main purpose is to make learning vocabulary and concepts easier through interactive quizzes.
 
-The repository currently supports French, English, German, Esperanto, Latin and Ancient Greek vocabulary, as well as concepts from history, geography and biology. It also includes separate tools for practising English irregular verbs and typing Greek characters.
+The project currently supports French, English, German, Esperanto, Latin and Ancient Greek vocabulary, as well as concepts from history, geography and biology. It also includes separate tools for practising English irregular verbs and typing Ancient Greek characters.
 
-<hr>
+Learn is primarily developed for my own studies, but I also want to make it accessible to other students who want to practise their school material.
 
-**Example of using Overhoring.py:**
+---
 
-<img src="overhoring-example.gif"><br>
+## Example
 
-<hr>
+**Example of using `overhoring.py`:**
+
+<img src="overhoring-example.gif" alt="Example of an interactive quiz using Learn">
+
+---
 
 ## Project structure
 
@@ -18,63 +22,55 @@ The repository currently supports French, English, German, Esperanto, Latin and 
 Learn/
 │
 ├── Dicts/
-│   └── Mistakes/
+│   └── mistakes/
 │
-├── Bijvoegen.py
-├── Overhoring.py
-├── Overhoring_praten.py
-├── OudGrieks_typen.py
-└── Irregular_verbs_En.py
+├── dicts_beheer.py
+├── overhoring.py
+├── overhoring_praten.py
+├── oud-grieks_typen.py
+└── irregular_verbs_en.py
 ```
-
-## Future plans
-
-<details>
-<summary>Click here to expand feature list</summary>
-
-
-- [ ] Create a script to generate PDF flashcards from vocabulary dictionaries.
-</details>
 
 ## Scripts
 
-### Bijvoegen.py
+### dicts_beheer.py
 
-This script allows me to add new vocabulary or concepts to the `Dicts` folder.
+This script is used to manage the vocabulary and concept dictionaries stored in the `Dicts` folder.
 
-Entries are entered in the following format:
+When started, the user can enter the name of a dictionary they want to create or manage. The program checks whether this dictionary already exists.
 
-```text
-example = Dutch word
-French word = example
-```
+If the dictionary does not exist, the user can create a new one in one of two ways:
 
-The script converts these entries into a Python dictionary and saves it in a `.txt` file.
+- **Manual entry:** Enter words or concepts line by line, separating each entry with an equals sign (`=`). The word in the foreign language or the concept comes first, followed by its Dutch translation or definition.
+- **Studygo import:** Import an existing vocabulary list from Studygo by copying its contents from the print view and pasting them into the program.
 
-For example:
+If the dictionary already exists, the program displays its entries and offers several options:
 
-```python
-{
-    'example': 'Dutch word',
-    'French word': 'example'
-}
-```
+- **View:** Display the contents of the dictionary.
+- **Add:** Add new entries.
+- **Edit:** Replace an existing entry by selecting its number.
+- **Remove:** Delete an individual entry.
+- **Delete:** Delete the entire dictionary file.
 
-### Overhoring.py
+All changes are saved directly to the corresponding `.txt` file in the `Dicts` folder, so the dictionaries can be used by `overhoring.py` afterwards.
+
+### overhoring.py
 
 This is the main quiz script.
 
-It allows me to practise the vocabulary and concepts stored in the `Dicts` folder. The user selects a dictionary, and the script reads its contents and converts them into a Python dictionary.
+It allows users to practise the vocabulary and concepts stored in the `Dicts` folder. The user selects a dictionary, and the script reads its contents and uses them to generate questions.
 
 The script determines which language or subject a dictionary belongs to by checking the last two characters of its filename. Each language or subject has its own abbreviation.
 
 It also keeps track of mistakes made during a session, allowing them to be practised again later.
 
-### Overhoring_praten.py
+### overhoring_praten.py
 
-This script works similarly to Overhoring.py, but uses espeak-ng to read aloud everything it displays in the terminal.
+This script works similarly to `overhoring.py`, but uses `espeak-ng` to read aloud everything it displays in the terminal.
 
-### OudGrieks_typen.py
+This makes it possible to practise vocabulary and concepts while listening to the questions and answers.
+
+### oud-grieks_typen.py
 
 This script makes it easier to type Ancient Greek characters using a regular keyboard.
 
@@ -82,17 +78,19 @@ It uses the Python `keyboard` library to detect keyboard input and replace certa
 
 For example, typing `a` replaces it with the Greek letter alpha (α). The replacement happens almost instantly, making it barely noticeable.
 
-### Irregular_verbs_En.py
+### irregular_verbs_en.py
 
 A separate script for practising English irregular verbs.
 
 For school, I have to learn 101 irregular verbs, including their base form, past simple and past participle.
 
-I kept this separate from `Overhoring.py` because irregular verbs require a different data structure and a different type of exercise. The main quiz script wasn't designed for this.
+I kept this separate from `overhoring.py` because irregular verbs require a different data structure and a different type of exercise. The main quiz script wasn't designed for this.
+
+---
 
 ## Dictionaries
 
-The `Dicts` folder contains the dictionaries used by `Overhoring.py`.
+The `Dicts` folder contains the dictionaries used by `overhoring.py`.
 
 Each `.txt` file contains a text representation of a Python dictionary that stores vocabulary or concepts.
 
@@ -107,9 +105,53 @@ For example:
 
 ### Mistakes
 
-The `Mistakes` subfolder stores mistakes from previous quiz sessions.
+The `mistakes` subfolder stores mistakes from previous quiz sessions.
 
-These are saved as `.txt` files containing Python lists. `Overhoring.py` can use these files to test previously missed answers again.
+These are saved as `.txt` files containing Python lists. `overhoring.py` can use these files to test previously missed answers again.
+
+---
+
+## School Textbooks and Methods
+
+The learning materials in Learn are based primarily on the textbooks and teaching methods used in VWO Gymnasium 2.
+
+The following books and methods provide the basis for the vocabulary lists, concepts and other learning materials:
+
+| Subject | Textbook / Method | Publisher |
+|---|---|---|
+| Biology | *Nectar Biologie 2–3 VWO*, 5th edition | Noordhoff |
+| German | *Na klar! MAX*, parts A and B, VWO Gymnasium 1–2 | Malmberg |
+| English | *Insight Pre-Intermediate*, Student's Book and Workbook | Oxford University Press |
+| French | *Grandes Lignes 6.1*, VWO 2, activity books A and B | Noordhoff |
+| Ancient Greek | *Pallas 2 – Griekse taal en cultuur*, 6th edition | Eisma Edumedia |
+| Latin | *Minerva 2 – Latijnse taal en cultuur*, 2nd edition | Eisma Edumedia |
+| Geography | *De Geo 2 VWO*, 10th edition | ThiemeMeulenhoff |
+| History | *FORUM Geschiedenis – Leerboek Gymnasium/VWO+ 2* | Boom |
+
+These materials are independently created for personal study purposes. Textbook titles and publishers are mentioned for identification purposes only. Learn is not affiliated with or endorsed by these publishers.
+
+---
+
+## Future plans
+
+<details>
+<summary>Click here to expand the feature list</summary>
+
+- [ ] Create a script to generate PDF flashcards from vocabulary dictionaries.
+
+</details>
+
+---
+
+## Development and Credits
+
+All Python code in this project was written by me. During development, I occasionally looked up documentation, examples and solutions to programming problems to learn how to implement certain features.
+
+The README was largely written with the help of ChatGPT, which assisted with describing the project, explaining the scripts and improving the documentation.
+
+The code itself, however, is my own work.
+
+---
 
 ## Requirements
 
@@ -117,5 +159,5 @@ The scripts require Python 3.
 
 Some scripts require additional dependencies:
 
-- `OudGrieks_typen.py`: Python `keyboard` library (`pip install keyboard`).
-- `Overhoring_praten.py`: `espeak-ng`, which must be installed separately on your system.
+- `oud-grieks_typen.py`: Python `keyboard` library (`pip install keyboard`).
+- `overhoring_praten.py`: `espeak-ng`, which must be installed separately on your system.
