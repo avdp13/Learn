@@ -12,7 +12,7 @@ Learn is primarily developed for my own studies, but I also want to make it acce
 
 **Example of using `overhoring.py`:**
 
-\<img src="overhoring-example.gif" alt="Example of an interactive quiz using Learn">
+<img src="overhoring-example.gif" alt="Example of an interactive quiz using Learn">
 
 ---
 
@@ -131,11 +131,12 @@ These materials are independently created for personal study purposes. Textbook 
 
 ## Future plans
 
-\<details> \<summary>Click here to expand the feature list\</summary>
+<details>
+<summary>Click here to expand the feature list</summary>
 
 - [ ] Create a script to generate PDF flashcards from vocabulary dictionaries.
 
-\</details>
+</details>
 
 ---
 
