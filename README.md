@@ -12,7 +12,7 @@ Learn is primarily developed for my own studies, but I also want to make it acce
 
 **Example of using `overhoring.py`:**
 
-<img src="overhoring-example.gif" alt="Example of an interactive quiz using Learn">
+\<img src="overhoring-example.gif" alt="Example of an interactive quiz using Learn">
 
 ---
 
@@ -26,7 +26,6 @@ Learn/
 │
 ├── dicts_beheer.py
 ├── overhoring.py
-├── overhoring_praten.py
 ├── oud-grieks_typen.py
 └── irregular_verbs_en.py
 ```
@@ -64,11 +63,9 @@ The script determines which language or subject a dictionary belongs to by check
 
 It also keeps track of mistakes made during a session, allowing them to be practised again later.
 
-### overhoring_praten.py
+**Speech functionality:**
 
-This script works similarly to `overhoring.py`, but uses `espeak-ng` to read aloud everything it displays in the terminal.
-
-This makes it possible to practise vocabulary and concepts while listening to the questions and answers.
+The script can optionally read questions and other displayed text aloud using `espeak-ng`. This allows users to practise vocabulary and concepts while listening, in addition to reading the questions and answers.
 
 ### oud-grieks_typen.py
 
@@ -117,16 +114,16 @@ The learning materials in Learn are based primarily on the textbooks and teachin
 
 The following books and methods provide the basis for the vocabulary lists, concepts and other learning materials:
 
-| Subject | Textbook / Method | Publisher |
-|---|---|---|
-| Biology | *Nectar Biologie 2–3 VWO*, 5th edition | Noordhoff |
-| German | *Na klar! MAX*, parts A and B, VWO Gymnasium 1–2 | Malmberg |
-| English | *Insight Pre-Intermediate*, Student's Book and Workbook | Oxford University Press |
-| French | *Grandes Lignes 6.1*, VWO 2, activity books A and B | Noordhoff |
-| Ancient Greek | *Pallas 2 – Griekse taal en cultuur*, 6th edition | Eisma Edumedia |
-| Latin | *Minerva 2 – Latijnse taal en cultuur*, 2nd edition | Eisma Edumedia |
-| Geography | *De Geo 2 VWO*, 10th edition | ThiemeMeulenhoff |
-| History | *FORUM Geschiedenis – Leerboek Gymnasium/VWO+ 2* | Boom |
+| Subject       | Textbook / Method                                       | Publisher               |
+| ------------- | ------------------------------------------------------- | ----------------------- |
+| Biology       | *Nectar Biologie 2–3 VWO*, 5th edition                  | Noordhoff               |
+| German        | *Na klar! MAX*, parts A and B, VWO Gymnasium 1–2        | Malmberg                |
+| English       | *Insight Pre-Intermediate*, Student's Book and Workbook | Oxford University Press |
+| French        | *Grandes Lignes 6.1*, VWO 2, activity books A and B     | Noordhoff               |
+| Ancient Greek | *Pallas 2 – Griekse taal en cultuur*, 6th edition       | Eisma Edumedia          |
+| Latin         | *Minerva 2 – Latijnse taal en cultuur*, 2nd edition     | Eisma Edumedia          |
+| Geography     | *De Geo 2 VWO*, 10th edition                            | ThiemeMeulenhoff        |
+| History       | *FORUM Geschiedenis – Leerboek Gymnasium/VWO+ 2*        | Boom                    |
 
 These materials are independently created for personal study purposes. Textbook titles and publishers are mentioned for identification purposes only. Learn is not affiliated with or endorsed by these publishers.
 
@@ -134,12 +131,11 @@ These materials are independently created for personal study purposes. Textbook 
 
 ## Future plans
 
-<details>
-<summary>Click here to expand the feature list</summary>
+\<details> \<summary>Click here to expand the feature list\</summary>
 
 - [ ] Create a script to generate PDF flashcards from vocabulary dictionaries.
 
-</details>
+\</details>
 
 ---
 
@@ -160,4 +156,4 @@ The scripts require Python 3.
 Some scripts require additional dependencies:
 
 - `oud-grieks_typen.py`: Python `keyboard` library (`pip install keyboard`).
-- `overhoring_praten.py`: `espeak-ng`, which must be installed separately on your system.
+- `overhoring.py` (optional speech functionality): `espeak-ng`, which must be installed separately on your system.
