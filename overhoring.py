@@ -4,8 +4,8 @@ import time
 from pathlib import Path
 import subprocess
 
-folder = Path.cwd() / "Dicts"
-foldermistakes = Path.cwd() / "Dicts" / 'mistakes'
+folder = Path(__file__).resolve().parent / "Dicts"
+foldermistakes = Path(__file__).resolve().parent / "Dicts" / 'mistakes'
 files = sorted([f.name for f in folder.glob("*.txt")], key=str.lower)
 speak = False
 
@@ -19,7 +19,8 @@ def print1(text, speak):
                       .replace("\033[0m", "")
                       .replace("\033[38;2;0;255;0m", "")
                       .replace("\033[38;2;255;0;0m", "")
-                      .replace("\033[38;2;0;0;255m", ""))
+                      .replace("\033[38;2;0;0;255m", "")
+                      .replace("\n", ""))
         subprocess.run(["espeak-ng", "-v", "nl", "-s", "140", speechtext])
 
 def input1(text, speak):
@@ -29,7 +30,8 @@ def input1(text, speak):
                       .replace("\033[0m", "")
                       .replace("\033[38;2;0;255;0m", "")
                       .replace("\033[38;2;255;0;0m", "")
-                      .replace("\033[38;2;0;0;255m", ""))
+                      .replace("\033[38;2;0;0;255m", "")
+                      .replace("\n", ""))
         subprocess.run(["espeak-ng", "-v", "nl", "-s", "140", speechtext])
     return input(text)
 
@@ -194,7 +196,6 @@ Cijfer: {cijfer}""", speak)
                             for key in foutenlijst1
                             if key in inhoudsdict}
             mistakesIntoTxt(new_dict, file.name)
-            
 
 def opvragenfunc(opvragen):
     start = time.time()
