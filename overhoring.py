@@ -11,28 +11,33 @@ speak = False
 
 overhoringfiles = []
 
+def removecodes(text):
+    return (text
+            .replace("\033[1;38;2;0;0;255m", "")
+            .replace("\033[0m", "")
+            .replace("\033[38;2;0;255;0m", "")
+            .replace("\033[38;2;255;0;0m", "")
+            .replace("\033[38;2;0;0;255m", "")
+            .replace("\n", ""))
+
 def print1(text, speak):
+    try:
+        if speak:
+            speechtext = removecodes(text)
+            subprocess.run(["espeak-ng", "-v", "nl", "-s", "140", speechtext])
+    except FileNotFoundError:
+        print('Espeak-ng niet gevonden. Zorg ervoor dat het geïnstalleerd is als je de spraakoptie gebruikt.')
+        speak = False
     print(text)
-    if speak:
-        speechtext = (text
-                      .replace("\033[1;38;2;0;0;255m", "")
-                      .replace("\033[0m", "")
-                      .replace("\033[38;2;0;255;0m", "")
-                      .replace("\033[38;2;255;0;0m", "")
-                      .replace("\033[38;2;0;0;255m", "")
-                      .replace("\n", ""))
-        subprocess.run(["espeak-ng", "-v", "nl", "-s", "140", speechtext])
 
 def input1(text, speak):
-    if speak:
-        speechtext = (text
-                      .replace("\033[1;38;2;0;0;255m", "")
-                      .replace("\033[0m", "")
-                      .replace("\033[38;2;0;255;0m", "")
-                      .replace("\033[38;2;255;0;0m", "")
-                      .replace("\033[38;2;0;0;255m", "")
-                      .replace("\n", ""))
-        subprocess.run(["espeak-ng", "-v", "nl", "-s", "140", speechtext])
+    try:
+        if speak:
+            speechtext = removecodes(text)
+            subprocess.run(["espeak-ng", "-v", "nl", "-s", "140", speechtext])
+    except FileNotFoundError:
+        print('Espeak-ng niet gevonden. Zorg ervoor dat het geïnstalleerd is als je de spraakoptie gebruikt.')
+        speak = False
     return input(text)
 
 def minuten(tijd):
@@ -231,7 +236,7 @@ while True:
 
 while True:
     try:
-        hoeveelhtxts = max(1, int(input1('\033[38;2;0;0;255mHoeveel lijsten wil je invoegen? (Het moet allemaal dezelfde taal zijn.) \033[0m', speak)))
+        hoeveelhtxts = max(1, int(input1('\n\033[38;2;0;0;255mHoeveel lijsten wil je invoegen? (Het moet allemaal dezelfde taal zijn.) \033[0m', speak)))
         break
     except ValueError:
         print1('\033[38;2;0;0;255mVoer een getal in.', speak)
