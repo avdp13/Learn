@@ -51,13 +51,13 @@ If the dictionary already exists, the program displays its entries and offers se
 - **Remove:** Delete an individual entry.
 - **Delete:** Delete the entire dictionary file.
 
-All changes are saved directly to the corresponding `.txt` file in the `Dicts` folder, so the dictionaries can be used by `overhoring.py` afterwards.
+All changes are saved directly to the corresponding `.json` file in the `Dicts` folder, so the dictionaries can be used by `overhoring.py` afterwards.
 
 ### overhoring.py
 
 This is the main quiz script.
 
-It allows users to practise the vocabulary and concepts stored in the `Dicts` folder. The user selects a dictionary, and the script reads its contents and uses them to generate questions.
+It allows users to practise the vocabulary and concepts stored in the `Dicts` folder. The user selects one or more dictionaries, and the script reads their contents and uses them to generate questions. Multiple dictionaries can be combined as long as they belong to the same language or subject.
 
 The script determines which language or subject a dictionary belongs to by checking the last two characters of its filename. Each language or subject has its own abbreviation.
 
@@ -89,22 +89,24 @@ I kept this separate from `overhoring.py` because irregular verbs require a diff
 
 The `Dicts` folder contains the dictionaries used by `overhoring.py`.
 
-Each `.txt` file contains a text representation of a Python dictionary that stores vocabulary or concepts.
+Each dictionary is stored as a `.json` file. A dictionary contains key-value pairs: the word or concept to be asked is the key, and its Dutch translation or definition is the value.
 
 For example:
 
-```python
+```json
 {
-    'example': 'Dutch word',
-    'French word': 'example'
+    "example": "Dutch word",
+    "French word": "example"
 }
 ```
+
+The files are read and written using Python's built-in `json` module.
 
 ### Mistakes
 
 The `mistakes` subfolder stores mistakes from previous quiz sessions.
 
-These are saved as `.txt` files containing Python lists. `overhoring.py` can use these files to test previously missed answers again.
+These are saved as `.json` files containing the entries that were answered incorrectly. `overhoring.py` can use these files to test previously missed answers again.
 
 ---
 
