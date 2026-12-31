@@ -10,21 +10,21 @@ The files use the same names as the original dictionaries.
 
 For example:
 
-- `woorden_en.txt` in `Dicts/`
-- `woorden_en.txt` in `Dicts/mistakes/`
+- `woorden_en.json` in `Dicts/`
+- `woorden_en.json` in `Dicts/mistakes/`
 
 This allows Learn to connect mistakes to the dictionary in which they occurred.
 
 ## File format
 
-Mistake files contain Python dictionaries stored as text files.
+Mistake files are `.json` files containing a JSON object. The object stores the entries that were answered incorrectly.
 
 For example:
 
-```python
+```json
 {
-    'hello': 'hallo',
-    'goodbye': 'tot ziens'
+    "hello": "hallo",
+    "goodbye": "tot ziens"
 }
 ```
 
@@ -38,6 +38,6 @@ If you answer all the saved mistakes correctly, the corresponding mistake files 
 
 ## Git
 
-The `.txt` files in this folder are ignored by Git through the repository's `.gitignore` file.
+The `.json` files in this folder are ignored by Git through the repository's `.gitignore` file.
 
 This means your personal mistakes are not uploaded to the repository.

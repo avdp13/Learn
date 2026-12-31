@@ -1,8 +1,8 @@
 from pathlib import Path
-import ast
+import json
 
 folder = Path(__file__).resolve().parent / "Dicts"
-files = sorted([f.name for f in folder.glob("*.txt")], key=str.lower)
+files = sorted([f.name for f in folder.glob("*.json")], key=str.lower)
 
 def zelf():
     print("""\033[38;2;0;0;255m
@@ -58,11 +58,11 @@ Zorg er wel voor dat de woorden in de andere taal (of de begrippen) voor het woo
 
 def writeintofile(naamfile, diction):
     with open(naamfile, "w", encoding = 'utf-8') as bestand:
-        bestand.write(str(diction))
+        json.dump(diction, bestand, ensure_ascii=False, indent=4)
 
 print('\033[38;2;0;0;255mWelkom!')
 
-naamfile = folder / (input('\033[38;2;0;0;255mWelk bestand wil je maken/bekijken/aanpassen? (Als je een bestand wilt maken, zorg er dan voor dat de laatste 2 letters de afkorting van de taal zijn.) \033[0m') + ".txt")
+naamfile = folder / (input('\033[38;2;0;0;255mWelk bestand wil je maken/bekijken/aanpassen? (Als je een bestand wilt maken, zorg er dan voor dat de laatste 2 letters de afkorting van de taal zijn.) \033[0m') + ".json")
 
 if not naamfile.exists():
     print('Dit bestand bestaat niet. Je kunt nu beginnen dit bestand te maken.')
@@ -78,11 +78,11 @@ if not naamfile.exists():
             print('Voer S of Z in.')
 
     writeintofile(naamfile, woorden)
+
 else:
     print('\n\033[38;2;0;0;255mDit bestand bestaat al. Dit zijn alle woorden die in dit bestand staan:')
     with open(naamfile, 'r', encoding='utf-8') as bestand:
-        inhoud = bestand.read()
-        opvragen = ast.literal_eval(inhoud)
+        opvragen = json.load(bestand)
     opvragenlist = list(opvragen)
     for woord in opvragen:
         print(f'    {opvragenlist.index(woord)+1}|    {woord}: {opvragen[woord]}')
