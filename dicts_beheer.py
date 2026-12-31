@@ -1,7 +1,7 @@
 from pathlib import Path
 import ast
 
-folder = Path.cwd() / "Dicts"
+folder = Path(__file__).resolve().parent / "Dicts"
 files = sorted([f.name for f in folder.glob("*.txt")], key=str.lower)
 
 def zelf():
