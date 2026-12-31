@@ -26,8 +26,7 @@ def print1(text, speak):
             speechtext = removecodes(text)
             subprocess.run(["espeak-ng", "-v", "nl", "-s", "140", speechtext])
     except FileNotFoundError:
-        print('Espeak-ng niet gevonden. Zorg ervoor dat het geïnstalleerd is als je de spraakoptie gebruikt.')
-        speak = False
+        print('\033[38;2;0;255;0mEspeak-ng niet gevonden. Zorg ervoor dat het geïnstalleerd is als je de spraakoptie gebruikt.\033[0m')
     print(text)
 
 def input1(text, speak):
@@ -36,8 +35,7 @@ def input1(text, speak):
             speechtext = removecodes(text)
             subprocess.run(["espeak-ng", "-v", "nl", "-s", "140", speechtext])
     except FileNotFoundError:
-        print('Espeak-ng niet gevonden. Zorg ervoor dat het geïnstalleerd is als je de spraakoptie gebruikt.')
-        speak = False
+        print('\033[38;2;0;255;0mEspeak-ng niet gevonden. Zorg ervoor dat het geïnstalleerd is als je de spraakoptie gebruikt.\033[0m')
     return input(text)
 
 def minuten(tijd):
