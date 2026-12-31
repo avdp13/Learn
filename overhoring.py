@@ -1,4 +1,4 @@
-import ast
+import json
 import random
 import time
 from pathlib import Path
@@ -6,7 +6,7 @@ import subprocess
 
 folder = Path(__file__).resolve().parent / "Dicts"
 foldermistakes = Path(__file__).resolve().parent / "Dicts" / 'mistakes'
-files = sorted([f.name for f in folder.glob("*.txt")], key=str.lower)
+files = sorted([f.name for f in folder.glob("*.json")], key=str.lower)
 speak = False
 
 overhoringfiles = []
@@ -87,8 +87,7 @@ def mistakesHeroverhoren(overhoringfiles):
                 filemistakes = foldermistakes / file.name
                 if filemistakes.exists():
                     with open(str(filemistakes), 'r', encoding='utf-8') as bestand3:
-                        inhoud = bestand3.read()
-                        dictfouten = ast.literal_eval(inhoud)
+                        dictfouten = json.load(bestand3)
 
                         if naarovanuit == 'n':
                             dictfouten = {v: k for k, v in dictfouten.items()}
@@ -114,18 +113,17 @@ def mistakesHeroverhoren(overhoringfiles):
         else:
             print1('\033[38;2;0;0;255mVul Y of N in.', speak)
 
-def mistakesIntoTxt(foutenlijst, bestandsnaam):
+def mistakesIntoJson(foutenlijst, bestandsnaam):
     if foutenlijst:
-        foutenlijststring = str(foutenlijst)
         filemetfolder = foldermistakes / bestandsnaam
         with open(filemetfolder, "w", encoding = 'utf-8') as bestand:
-            bestand.write(foutenlijststring)
+            json.dump(foutenlijst, bestand, ensure_ascii=False, indent=4)
 
 def bestandsnaam(hvlf):
     while True:
-        bestand1 = folder / (input1(f'\033[38;2;0;0;255m    Wat is de naam van het {hvlf+1}e bestand? (Zonder .txt, typ "namen" als je alle mogelijke bestanden wilt.) \033[0m', speak) + '.txt')
+        bestand1 = folder / (input1(f'\033[38;2;0;0;255m    Wat is de naam van het {hvlf+1}e bestand? (Zonder .json, typ "namen" als je alle mogelijke bestanden wilt.) \033[0m', speak) + '.json')
         
-        if str(bestand1.name) == 'namen.txt':
+        if str(bestand1.name) == 'namen.json':
             print1('\033[38;2;0;0;255m', speak)
             for file in files:
                 print1(file, speak)
@@ -193,12 +191,11 @@ Cijfer: {cijfer}""", speak)
             else:
                 foutenlijst1 = [opvragen[key] for key in foutenlijst if key in opvragen]
             with open(file, 'r', encoding='utf-8') as bestand3:
-                inhoud = bestand3.read()
-                inhoudsdict = ast.literal_eval(inhoud)
+                inhoudsdict = json.load(bestand3)
                 new_dict = {key: inhoudsdict[key]
                             for key in foutenlijst1
                             if key in inhoudsdict}
-            mistakesIntoTxt(new_dict, file.name)
+            mistakesIntoJson(new_dict, file.name)
 
 def opvragenfunc(opvragen):
     start = time.time()
@@ -234,7 +231,7 @@ while True:
 
 while True:
     try:
-        hoeveelhtxts = max(1, int(input1('\n\033[38;2;0;0;255mHoeveel lijsten wil je invoegen? (Het moet allemaal dezelfde taal zijn.) \033[0m', speak)))
+        hoeveelhjsons = max(1, int(input1('\n\033[38;2;0;0;255mHoeveel lijsten wil je invoegen? (Het moet allemaal dezelfde taal zijn.) \033[0m', speak)))
         break
     except ValueError:
         print1('\033[38;2;0;0;255mVoer een getal in.', speak)
@@ -243,15 +240,14 @@ while True:
     overhoringfiles = []
     opvragen = {}
     difflangs = []
-    for w in range(hoeveelhtxts):
+    for w in range(hoeveelhjsons):
         bestand2, lang = bestandsnaam(w)
 
         overhoringfiles.append(bestand2)
 
         difflangs.append(lang)
         with open(bestand2, 'r', encoding='utf-8') as bestand3:
-            inhoud = bestand3.read()
-            opvragen1 = ast.literal_eval(inhoud)
+            opvragen1 = json.load(bestand3)
             opvragen = opvragen | opvragen1
 
     if len(set(difflangs)) <= 1:
