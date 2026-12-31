@@ -133,7 +133,7 @@ def bestandsnaam(hvlf):
         if not bestand1.exists():
             print1('\033[38;2;0;0;255m    Het bestand bestaat niet. Probeer het opnieuw.', speak)
             continue
-        lang = str(bestand1)[:-4][-2:].lower()
+        lang = str(bestand1)[:-5][-2:].lower()
         
         if lang not in talen:
             while True:
