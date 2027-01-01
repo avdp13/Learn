@@ -334,19 +334,19 @@ foutenlijst = []
 
 for woord in woorden:
     print()
-    verbvraag = input(f"\033[38;2;0;0;255m{woorden.index(woord)+1}. Wat is \033[1;38;2;0;0;255m{woord}\033[0m\033[38;2;0;0;255m in het Engels? \033[0m").lower()
+    verbvraag = input(f"\033[38;2;0;0;255m{woorden.index(woord)+1}. Wat is \033[1;38;2;0;0;255m{woord}\033[0m\033[38;2;0;0;255m in het Engels? \033[0m").lower().strip()
 
     if verbvraag == nederlnverb[woord]:
         print(f"\033[38;2;0;0;255mJuist!\033[0m")
         juistenverb += 1
 
-        pastsimplevraag = input(f"\033[38;2;0;0;255mWat is de past simple van \033[1;38;2;0;0;255m{nederlnverb[woord]}\033[0m\033[38;2;0;0;255m? \033[0m").lower()
+        pastsimplevraag = input(f"\033[38;2;0;0;255mWat is de past simple van \033[1;38;2;0;0;255m{nederlnverb[woord]}\033[0m\033[38;2;0;0;255m? \033[0m").lower().strip()
 
         if pastsimplevraag == verbnpastsim[nederlnverb[woord]]:
             print(f"\033[38;2;0;0;255mJuist!\033[0m")
             juistenpastsim += 1
 
-            pastparticiplevraag = input(f"\033[38;2;0;0;255mWat is de past participle van \033[1;38;2;0;0;255m{nederlnverb[woord]}\033[0m\033[38;2;0;0;255m? \033[0m").lower()
+            pastparticiplevraag = input(f"\033[38;2;0;0;255mWat is de past participle van \033[1;38;2;0;0;255m{nederlnverb[woord]}\033[0m\033[38;2;0;0;255m? \033[0m").lower().strip()
 
             if pastparticiplevraag == pastsimpnpastpartic[verbnpastsim[nederlnverb[woord]]]:
                 print(f"\033[38;2;0;0;255mJuist!\033[0m")
